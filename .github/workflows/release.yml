@@ -54,10 +54,14 @@ jobs:
           set -eu
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends zip cmake curl pkg-config \
-            libasound2-dev libudev-dev
+            libasound2-dev libudev-dev build-essential autoconf automake libtool \
+            libuuid-dev
           curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain 1.96
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
           curl -fsSL https://taskfile.dev/install.sh | sh -s -- -b /usr/local/bin
+
+      - name: Set up QEMU for amd64 container emulation
+        uses: docker/setup-qemu-action@v3
 
       - name: Name the tree
         run: echo "TREE=cartridge-$(printf %s "$GITHUB_REF_NAME" | tr / -)" >> "$GITHUB_ENV"
